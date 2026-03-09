@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<canvas id="sky"></canvas>
+
+<div class="watermark">from Bran(zayan)</div>
+
+<h1 id="title"></h1>
+
+<div class="imageBox">
+<img id="mainImage" src="images/photo.jpg">
+</div>
+
+<div class="musicArea">
+
+<div id="arrow">⬇ Click Here</div>
+
+<div id="musicIcon">▶</div>
+
+<div id="flowerHint"></div>
+
+</div>
+
+<div class="wish">
+Let another phase of your life be welcomed.<br>
+I am glad to have you as a friend.
+</div>
+
+<div id="giftsArea">
+
+<div class="gift" onclick="openGift(1)">
+<img src="images/gifts/gift1.png">
+<div class="giftText">Click Here</div>
+</div>
+
+<div class="gift" onclick="openGift(2)">
+<img src="images/gifts/gift2.png">
+<div class="giftText">Click Here</div>
+</div>
+
+<div class="gift" onclick="openGift(3)">
+<img src="images/gifts/gift3.png">
+<div class="giftText">Click Here</div>
+</div>
+
+</div>
+
+<!-- Gift Pages -->
+
+<div id="gift1" class="giftPage">
+<div class="starRain"></div>
+<button class="close" onclick="closeGift()">Back</button>
+<div class="story">
+<img src="images/1a.jpg">
+<img src="images/2a.jpg">
+<img src="images/3a.jpg">
+<p id="text1"></p>
+</div>
+</div>
+
+<div id="gift2" class="giftPage">
+<div class="starRain"></div>
+<button class="close" onclick="closeGift()">Back</button>
+<div class="story">
+<img src="images/1b.jpg">
+<img src="images/2b.jpg">
+<img src="images/3b.jpg">
+<p id="text2"></p>
+</div>
+</div>
+
+<div id="gift3" class="giftPage">
+<div class="starRain"></div>
+<button class="close" onclick="closeGift()">Back</button>
+<div class="story">
+<img src="images/1c.jpg">
+<img src="images/2c.jpg">
+<img src="images/3c.jpg">
+<p id="text3"></p>
+</div>
+</div>
+
+<script>
+
+/* TITLE TYPEWRITER */
+
+let titleText="Happy Birthday Alvi 🎉"
+let i=0
+
+function typeTitle(){
+if(i<titleText.length){
+document.getElementById("title").innerHTML+=titleText.charAt(i)
+i++
+setTimeout(typeTitle,80)
+}
+}
+
+typeTitle()
+
+/* IMAGE SYSTEM */
+
+let images=[]
+for(let i=1;i<=27;i++){
+images.push("images/img"+i+".jpg")
+}
+
+let index=0
+let flowerClicks=0
+let fastClicks=0
+let flowersActive=false
+
+/* MUSIC */
+
+let mainMusic=new Audio("music.mp3")
+let tomato=new Audio("tomato.mp3")
+let nezuko=new Audio("nezuko.mp3")
+let cutie=new Audio("cutie.mp3")
+let clickSound=new Audio("click.mp3")
+
+function stopMusic(){
+mainMusic.pause()
+tomato.pause()
+nezuko.pause()
+cutie.pause()
+}
+
+/* MUSIC BUTTON */
+
+document.getElementById("musicIcon").onclick=function(){
+
+stopMusic()
+
+mainMusic.loop=true
+mainMusic.play()
+
+document.getElementById("arrow").style.display="none"
+
+let hint=document.getElementById("flowerHint")
+hint.innerText="Click on the flowers"
+
+setTimeout(()=>{
+hint.innerText=""
+},3000)
+
+flowersActive=true
+startFlowers()
+
+}
+
+/* FLOWERS */
+
+function startFlowers(){
+
+setInterval(()=>{
+
+if(!flowersActive) return
+
+let f=document.createElement("div")
+f.className="flower"
+
+let arr=["🌸","🌹","🌺","🌷"]
+f.innerText=arr[Math.floor(Math.random()*arr.length)]
+
+f.style.left=Math.random()*100+"%"
+
+f.onclick=function(e){
+
+clickSound.currentTime=0
+clickSound.play()
+
+flowerClicks++
+fastClicks++
+
+changeImage()
+
+spark(e.pageX,e.pageY)
+
+if(fastClicks>=3){
+explosion(e.pageX,e.pageY)
+fastClicks=0
+}
+
+if(flowerClicks==10){
+unlockGifts()
+}
+
+}
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),6000)
+
+},500)
+
+}
+
+/* IMAGE CHANGE */
+
+function changeImage(){
+
+index++
+if(index>=images.length) index=0
+
+let img=document.getElementById("mainImage")
+
+img.style.opacity=0
+
+setTimeout(()=>{
+img.src=images[index]
+img.style.opacity=1
+},300)
+
+}
+
+/* SPARK */
+
+function spark(x,y){
+
+for(let i=0;i<6;i++){
+
+let s=document.createElement("div")
+s.className="spark"
+
+s.style.left=x+"px"
+s.style.top=y+"px"
+
+document.body.appendChild(s)
+
+setTimeout(()=>s.remove(),600)
+
+}
+
+}
+
+/* EXPLOSION */
+
+function explosion(x,y){
+
+for(let i=0;i<30;i++){
+
+let s=document.createElement("div")
+s.className="spark"
+
+s.style.left=x+"px"
+s.style.top=y+"px"
+
+document.body.appendChild(s)
+
+setTimeout(()=>s.remove(),700)
+
+}
+
+}
+
+/* UNLOCK GIFTS */
+
+function unlockGifts(){
+
+document.getElementById("giftsArea").style.display="flex"
+
+flowerExplosion()
+
+}
+
+/* FLOWER EXPLOSION */
+
+function flowerExplosion(){
+
+for(let i=0;i<80;i++){
+
+let f=document.createElement("div")
+f.className="flower"
+
+let arr=["🌸","🌺","🌹"]
+f.innerText=arr[Math.floor(Math.random()*arr.length)]
+
+f.style.left=Math.random()*100+"%"
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),4000)
+
+}
+
+}
+
+/* OPEN GIFT */
+
+function openGift(n){
+
+flowersActive=false
+
+stopMusic()
+
+document.getElementById("gift"+n).style.display="flex"
+
+confetti()
+
+if(n==1){
+tomato.loop=true
+tomato.play()
+type("text1","You are as cute as Billie Eilish. I am glad to have someone like you. Happy birthday Alvi.")
+}
+
+if(n==2){
+nezuko.loop=true
+nezuko.play()
+type("text2","If we were in anime we would end up like Denji and Reze. Happy birthday my twin.")
+}
+
+if(n==3){
+cutie.loop=true
+cutie.play()
+type("text3","Yooo twino you remind me of Woodstock. I am Snoopy and you are my Woodstock.")
+}
+
+}
+
+/* CLOSE GIFT */
+
+function closeGift(){
+
+document.querySelectorAll(".giftPage").forEach(p=>p.style.display="none")
+
+stopMusic()
+mainMusic.play()
+
+flowersActive=true
+
+}
+
+/* TYPEWRITER */
+
+function type(id,text){
+
+let el=document.getElementById(id)
+el.innerHTML=""
+
+let i=0
+
+let t=setInterval(()=>{
+el.innerHTML+=text.charAt(i)
+i++
+if(i>=text.length) clearInterval(t)
+},30)
+
+}
+
+/* CONFETTI */
+
+function confetti(){
+
+for(let i=0;i<80;i++){
+
+let c=document.createElement("div")
+c.className="confetti"
+
+c.style.left=Math.random()*100+"%"
+
+document.body.appendChild(c)
+
+setTimeout(()=>c.remove(),4000)
+
+}
+
+}
+
+/* NIGHT SKY */
+
+const canvas=document.getElementById("sky")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let stars=[]
+
+for(let i=0;i<250;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+})
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+stars.forEach(s=>{
+
+ctx.beginPath()
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2)
+
+ctx.fillStyle="white"
+ctx.fill()
+
+})
+
+requestAnimationFrame(draw)
+
+}
+
+draw()
+
+</script>
+
+</body>
+</html>
